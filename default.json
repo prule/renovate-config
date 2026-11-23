@@ -1,13 +1,33 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Shared Renovate baseline for prule projects. Language-agnostic policy only; stack-specific rules live in the :node and :java presets.",
-  "extends": ["config:recommended", "config:best-practices", "schedule:monthly"],
+  "extends": [
+    "config:best-practices",
+    ":maintainLockFilesMonthly",
+    "schedule:monthly"
+  ],
   "timezone": "UTC",
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "schedule": ["at any time on the second day of the month"]
-  },
+  "osvVulnerabilityAlerts": true,
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
+  "customManagers": [
+    {
+      "description": "Version pins in workflows, each annotated with a `# renovate: datasource=... depName=...` comment on the line above",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( extractVersion=(?<extractVersion>\\S+))?\\s+\\w+: \"?(?<currentValue>[^\"\\s]+)\"?"
+      ]
+    }
+  ],
   "packageRules": [
+    {
+      "description": "Wait 3 days before proposing a release on any datasource (config:best-practices only covers npm), so a compromised or yanked release has time to be caught. Timestamp-optional because some datasources (e.g. Docker digests) publish no release date and would otherwise never update.",
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "3 days",
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "internalChecksFilter": "strict"
+    },
     {
       "description": "Automerge digest bumps for devcontainer images only. config:best-practices pins these by digest, which means base-image security rebuilds arrive as PRs instead of being picked up silently; an unreviewed queue of those is worse than the floating tag they replaced. Scoped to .devcontainer/ so application Dockerfiles and compose files are never automerged.",
       "matchManagers": ["dockerfile", "devcontainer"],

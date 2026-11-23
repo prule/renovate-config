@@ -2,8 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Shared Renovate config for prule Java/Gradle projects.",
   "extends": ["github>prule/renovate-config"],
-  "prConcurrentLimit": 5,
-  "prHourlyLimit": 2,
   "packageRules": [
     {
       "description": "Group the Spring ecosystem so its modules move together",
@@ -40,7 +38,7 @@
     },
     {
       "description": "A JDK major is a deliberate decision, not an automatic one",
-      "matchManagers": ["sdkmanrc"],
+      "matchDatasources": ["java-version"],
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
     }

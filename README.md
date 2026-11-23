@@ -30,18 +30,28 @@ Repo-specific rules still belong in that repo's own `renovate.json` — add them
 
 | Preset | Extends | Adds |
 | --- | --- | --- |
-| `default.json` | `config:recommended`, `config:best-practices` | UTC weekend schedule, vulnerability alerts at any time, devcontainer/Dockerfile digest automerge, GitHub Actions grouping (minor/patch automerged, majors held) |
-| `node.json` | `default`, `group:vite` | `rangeStrategy: pin`, devDependencies minor/patch automerge, Serenity/JS, WebdriverIO and testing-utility groups |
-| `java.json` | `default` | PR limits, Spring grouping, test-dependency automerge, Gradle wrapper automerge, Mockito/Byte Buddy and JDK majors behind dashboard approval |
+| `default.json` | `config:best-practices`, `:maintainLockFilesMonthly`, `schedule:monthly` | Monthly UTC schedule (first of the month, before 4am) with no hourly PR cap and at most 5 open PRs, monthly lock file maintenance, 3-day minimum release age on every datasource, OSV vulnerability alerts (security fixes ignore the schedule and release age), a `# renovate:` comment manager for workflow version pins, devcontainer digest automerge, GitHub Actions grouping (minor/patch automerged, majors held) |
+| `node.json` | `default`, `group:vite` | `rangeStrategy: pin`, `pnpm dedupe` after updates, Node.js majors behind dashboard approval, devDependencies minor/patch automerge, Serenity/JS, WebdriverIO and testing-utility groups |
+| `java.json` | `default` | Spring grouping, test-dependency automerge, Gradle wrapper automerge, Mockito/Byte Buddy and JDK majors behind dashboard approval |
 
 ## Notes
 
 React and Vite grouping come from Renovate's own presets rather than hand-written rules: `group:react` and `monorepo:react` are already pulled in by `config:recommended`, and `group:vite` is added explicitly by `node.json` because it is *not* part of `group:recommended`. Prefer an upstream preset over a custom `matchPackageNames` rule where one exists.
 
+## Pinning tool versions in workflows
+
+The baseline's custom manager picks up any workflow value annotated like this:
+
+```yaml
+env:
+  # renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.+)$
+  HUGO_VERSION: "0.147.0"
+```
+
 ## Validating a change
 
 ```bash
-npx --package renovate renovate-config-validator
+pnpm dlx --package renovate renovate-config-validator
 ```
 
 Run it with no arguments from a directory containing the file as `renovate.json` — passing a filename validates it as *global* config, which is a different and weaker schema.
