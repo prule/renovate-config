@@ -30,7 +30,7 @@ Repo-specific rules still belong in that repo's own `renovate.json` — add them
 
 | Preset | Extends | Adds |
 | --- | --- | --- |
-| `default.json` | `config:best-practices`, `:maintainLockFilesMonthly`, `schedule:monthly` | Monthly UTC schedule (first of the month, before 4am) with no hourly PR cap and at most 5 open PRs, monthly lock file maintenance, 3-day minimum release age on every datasource, OSV vulnerability alerts (security fixes ignore the schedule and release age), a `# renovate:` comment manager for workflow version pins, devcontainer digest automerge, GitHub Actions grouping (minor/patch automerged, majors held) |
+| `default.json` | `config:best-practices`, `:maintainLockFilesMonthly`, `schedule:monthly` | Monthly UTC schedule (first of the month, before 4am) with no hourly PR cap and at most 5 open PRs, monthly lock file maintenance, 3-day minimum release age on every datasource, minor/patch automerge once checks pass (majors held), OSV vulnerability alerts (security fixes ignore the schedule and release age), a `# renovate:` comment manager for workflow version pins, devcontainer digest automerge, GitHub Actions grouping (minor/patch automerged, majors held) |
 | `node.json` | `default`, `group:vite` | `rangeStrategy: pin`, `pnpm dedupe` after updates, Node.js majors behind dashboard approval, devDependencies minor/patch automerge, Serenity/JS, WebdriverIO and testing-utility groups |
 | `java.json` | `default` | Spring grouping, test-dependency automerge, Gradle wrapper automerge, Mockito/Byte Buddy and JDK majors behind dashboard approval |
 

@@ -29,7 +29,12 @@
       "internalChecksFilter": "strict"
     },
     {
-      "description": "Automerge digest bumps for devcontainer images only. config:best-practices pins these by digest, which means base-image security rebuilds arrive as PRs instead of being picked up silently; an unreviewed queue of those is worse than the floating tag they replaced. Scoped to .devcontainer/ so application Dockerfiles and compose files are never automerged.",
+      "description": "Automerge minor and patch updates on every datasource, once the repo's checks pass. Majors still come up for review.",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Automerge digest bumps for devcontainer images only. config:best-practices pins these by digest, which means base-image security rebuilds arrive as PRs instead of being picked up silently; an unreviewed queue of those is worse than the floating tag they replaced. Scoped to .devcontainer/ so digest bumps in application Dockerfiles and compose files are never automerged.",
       "matchManagers": ["dockerfile", "devcontainer"],
       "matchFileNames": [".devcontainer/**", "**/.devcontainer/**"],
       "matchUpdateTypes": ["digest", "pinDigest"],
