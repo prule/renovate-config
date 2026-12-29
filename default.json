@@ -12,11 +12,14 @@
   "prHourlyLimit": 0,
   "customManagers": [
     {
-      "description": "Version pins in workflows, each annotated with a `# renovate: datasource=... depName=...` comment on the line above",
+      "description": "Version pins in workflows and ./run, each annotated with a `# renovate: datasource=... depName=...` comment on the line above",
       "customType": "regex",
-      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/",
+        "/^run$/"
+      ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( extractVersion=(?<extractVersion>\\S+))?\\s+\\w+: \"?(?<currentValue>[^\"\\s]+)\"?"
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( extractVersion=(?<extractVersion>\\S+))?\\s+\\w+(: |=)\"?(?<currentValue>[^\"\\s]+)\"?"
       ]
     }
   ],
